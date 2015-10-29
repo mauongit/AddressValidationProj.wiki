@@ -1,0 +1,1 @@
+https://www.percona.com/blog/2014/01/28/10-mysql-settings-to-tune-after-installation/
