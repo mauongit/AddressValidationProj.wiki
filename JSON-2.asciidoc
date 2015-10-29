@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<style type="text/css">
+.state {
+	padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    border-style: solid;
+    border-width: 3px;
+    width:50%;
+    
+}
+.city {
+	padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    border-style: solid;
+    border-width: 1px;
+    width:90%;
+    height:20px;
+}
+</style>
+<script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+<script type="text/javascript">
+
+
+
+$( document ).ready(function() {
+	
+	var str = '{"result": [{"ME": [{"text": "Abc Ln, Alfred ME","street_line": "Abc Ln","city": "Alfred","state": "ME"}, '+
+	       '{"text": "Abc Dr, Beloit WI","street_line": "Abc Dr","city": "Beloit","state": "WI"}],'+
+	        '"AR": [{"text": "Abc Ln, Benton AR","street_line": "Abc Ln","city": "Benton","state": "AR"},'+ 
+	        '{"text": "Abc Ln, Bryant AR","street_line": "Abc Ln","city": "Bryant","state": "AR"}],'+
+	        '"TX": [{"text": "Abc Ln, Atlanta TX","street_line": "Abc Ln","city": "Atlanta","state": "TX"}],'+
+	        '"MT": [{"text": "Abc Dr, Anaconda MT","street_line": "Abc Dr","city": "Anaconda","state": "MT"},'+ 
+	       '{"text": "Abc Pkwy, Beloit WI","street_line": "Abc Pkwy","city": "Beloit","state": "MT"}]}]}';
+	
+    var obj = JSON.parse(str);
+   
+    var array = obj.result[0];
+   
+    var html = "";
+    for (var key in array) {
+    	html = html + '<div class="state"><h5>'+key+'</h5>';
+    	var cityArray = array[key];
+    	for (i = 0; i < cityArray.length; i++) {
+    		html = html + '<div class="city">'+cityArray[i].text+', '+cityArray[i].street_line+', '+ cityArray[i].city+', '+ cityArray[i].state +'</div></br>';
+    	}
+    	html = html + '</div>';
+    }
+    $('#result-div').html(html);
+});
+</script>
+<title>Insert title here</title>
+</head>
+<body>
+<div id="result-div"></div>
+</body>
+</html>
