@@ -1,0 +1,24 @@
+public static JSONObject convertToJSONobject(String jsonString) throws Exception {
+
+		if (jsonString == null || "".equals(jsonString)) {
+			return null;
+		}
+		JSONObject obj = null;
+		try {
+			obj = new JSONObject(jsonString);
+		} catch (Exception e) {
+			throw new Exception("Exception in JSONObject.convertToJSONobject() " + e.getMessage());
+		}
+		return obj;
+	}
+
+/**
+	 * @param anyVo
+	 * @return
+	 * @throws Exception
+	 */
+	public static JSONObject constructJson(Object anyVo) throws Exception{
+		ObjectMapper mapper = new ObjectMapper();
+		String jsonString = mapper.writeValueAsString(anyVo);
+		return JSONUtility.convertToJSONobject(jsonString);
+	}
